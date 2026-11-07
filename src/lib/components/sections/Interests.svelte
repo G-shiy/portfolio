@@ -1,87 +1,224 @@
 <script lang="ts">
+  import OrbitalInstrument from '$lib/components/motion/OrbitalInstrument.svelte';
+  import CompassRose from '$lib/components/motion/CompassRose.svelte';
   import { interests } from '$lib/data/interests';
+
+  let { enabled }: { enabled: boolean } = $props();
 </script>
+
 <section class="section container interests" id="interesses" aria-labelledby="interests-title">
-  <div class="section-heading">
+  <header class="section-heading">
     <h2 id="interests-title">Fora do editor.</h2>
-    <p>O que me interessa quando não estou escrevendo código.<br>Curiosidades, referências e pequenas obsessões.</p>
-  </div>
-  <div class="interests-grid">
-    {#each interests as category (category.id)}
-      <article class="interest-category">
-        <header>
-          <span class="category-label">{category.label}</span>
-        </header>
-        {#each category.items as item}
-          <div class="interest-item">
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-            {#if item.highlights}
-              <ul class="highlights">
-                {#each item.highlights as highlight}
+    <div class="interests-intro">
+      <p>Outras coisas que gosto de explorar, configurar, ler e ouvir.</p>
+      <CompassRose />
+    </div>
+  </header>
+
+  <div class="interests-composition">
+    <div class="orbit-stage">
+      <OrbitalInstrument {enabled} />
+      <p class="orbit-caption"><span>Instrumento orbital</span><span>Estudo de direção e movimento</span></p>
+    </div>
+
+    <div class="interests-grid">
+      {#each interests as category (category.id)}
+        <article
+          class="interest-category"
+          class:narratives={category.id === 'narrativas'}
+          class:computing={category.id === 'computacao'}
+          class:creativity={category.id === 'criatividade'}
+        >
+          <h3>{category.label}</h3>
+          {#each category.items as item (item.title)}
+            <div class="interest-item">
+              <p>{item.description}</p>
+              <ul class="highlights" aria-label={`Referências de ${category.label}`}>
+                {#each item.highlights as highlight (highlight)}
                   <li>{highlight}</li>
                 {/each}
               </ul>
-            {/if}
-          </div>
-        {/each}
-      </article>
-    {/each}
+            </div>
+          {/each}
+        </article>
+      {/each}
+    </div>
   </div>
 </section>
+
 <style>
+  .interests-composition {
+    display: grid;
+    grid-template-columns: minmax(280px, .8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(var(--space-8), 6vw, var(--space-16));
+  }
+
+  .interests-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(var(--space-3), 2vw, var(--space-6));
+  }
+
+  .interests-intro p {
+    max-width: 34ch;
+  }
+
+  .interests-intro :global(.compass-rose) {
+    width: clamp(5rem, 8vw, 7rem);
+  }
+
+  .orbit-stage {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    min-width: 0;
+    padding: var(--space-4);
+  }
+
+  .orbit-stage::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 7%;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent-subtle) 13%, transparent), transparent 69%);
+    pointer-events: none;
+  }
+
+  .orbit-stage :global(.instrument) {
+    width: min(100%, 400px);
+    justify-self: center;
+  }
+
+  .orbit-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: min(100%, 400px);
+    margin-top: var(--space-2);
+    color: var(--text-muted);
+    font: var(--text-meta) / 1.6 var(--font-mono);
+  }
+
   .interests-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: var(--column-gap);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-content: center;
+    gap: clamp(var(--space-8), 4vw, var(--space-10)) var(--space-8);
   }
+
   .interest-category {
-    padding-block: var(--space-6);
-    border-top: 1px solid var(--border-subtle);
+    min-width: 0;
   }
-  .interest-category:first-child {
-    border-top: none;
-    padding-top: 0;
+
+  .interest-category.narratives {
+    grid-column: 1 / -1;
   }
-  .category-label {
-    display: inline-block;
-    font: var(--text-meta) / 1.6 var(--font-mono);
-    color: var(--accent-primary);
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    margin-bottom: var(--space-4);
+
+  .interest-category.computing,
+  .interest-category.creativity {
+    grid-column: span 3;
   }
-  .interest-item h3 {
-    font: 400 var(--text-lg) / 1.2 var(--font-display);
-    letter-spacing: -.02em;
+
+  .interest-category h3 {
+    margin: 0 0 var(--space-4);
     color: var(--text-primary);
-    margin-bottom: var(--space-3);
+    font: 400 clamp(1.65rem, 2.2vw, 2.125rem) / 1.12 var(--font-display);
+    letter-spacing: -.02em;
+    transition: color var(--motion-base) var(--ease-precise);
   }
+
   .interest-item p {
     color: var(--text-secondary);
+    font-size: var(--text-md);
     line-height: var(--leading-body);
-    max-width: 55ch;
   }
+
   .highlights {
-    list-style: none;
-    padding: 0;
-    margin: var(--space-4) 0 0;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-3);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
   }
+
   .highlights li {
-    font: var(--text-sm) / 1.5 var(--font-mono);
-    color: var(--text-muted);
-    background: var(--surface-raised);
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    transition: color var(--motion-fast) var(--ease-precise);
   }
+
+  .highlights li + li::before {
+    content: '·';
+    margin-right: var(--space-3);
+    color: var(--accent-primary);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .interest-category:hover h3 {
+      color: var(--accent-primary);
+    }
+
+    .highlights li:hover {
+      color: var(--text-primary);
+    }
+  }
+
+  @media (max-width: 62.5rem) {
+    .interests-composition {
+      grid-template-columns: minmax(200px, .7fr) minmax(0, 1.3fr);
+      gap: var(--space-8);
+    }
+
+    .interests-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8) var(--space-6);
+    }
+
+    .interests-intro {
+      max-width: 45rem;
+    }
+
+    .interest-category.computing,
+    .interest-category.creativity {
+      grid-column: 1 / -1;
+    }
+  }
+
   @media (max-width: 42.5rem) {
+    .interests-composition {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .interests-intro :global(.compass-rose) {
+      width: 5rem;
+    }
+
+    .orbit-stage {
+      padding: 0;
+    }
+
+    .orbit-stage :global(.instrument),
+    .orbit-caption {
+      width: min(76vw, 280px);
+    }
+
     .interests-grid {
       grid-template-columns: 1fr;
       gap: var(--space-8);
+    }
+
+    .interest-category.narratives,
+    .interest-category.computing,
+    .interest-category.creativity {
+      grid-column: 1;
     }
   }
 </style>
