@@ -5,8 +5,11 @@
   import Header from '$lib/components/layout/Header.svelte';
   import Hero from '$lib/components/sections/Hero.svelte';
   import About from '$lib/components/sections/About.svelte';
-    import Projects from '$lib/components/sections/Projects.svelte';
+  import Interests from '$lib/components/sections/Interests.svelte';
+  import Readings from '$lib/components/sections/Readings.svelte';
+  import Projects from '$lib/components/sections/Projects.svelte';
   import Contact from '$lib/components/sections/Contact.svelte';
+  import StudyField from '$lib/components/motion/StudyField.svelte';
   import displayFont from '$lib/assets/fonts/newsreader-normal.woff2?url';
   let paused = $state(false);
   let reduced = $state(true);
@@ -43,6 +46,7 @@
   <link rel="canonical" href={canonical} />
   <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
   <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href={`${base}/images/gustavo-portrait.webp`} as="image" fetchpriority="high" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:title" content="Gustavo Siqueira · Software Engineer" />
@@ -56,12 +60,15 @@
   <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 <div class="portfolio" class:motion-paused={paused || hidden || reduced}>
+  <StudyField {enabled} />
   <div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <Header {active} {paused} {reduced} ontoggle={() => (paused = !paused)} />
   <main id="conteudo">
-    <Hero {enabled} />
+    <Hero />
     <About />
+    <Interests {enabled} />
+    <Readings />
     <Projects />
     <Contact />
   </main>

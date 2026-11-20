@@ -19,14 +19,20 @@ for (const text of [
   'Highlands Camps Brasil',
   'Crediclass',
   'Curva',
-  'Tata Consultancy Services',
-  'Golden Tulip',
-  'Exército Brasileiro',
+  'equipe americana',
   'FIAP',
   'Entender antes',
   'Fora do editor',
+  'Biblioteca.',
+  'Idiomas',
+  'Detalhes completos no',
+  'currículo em PDF',
   'Tem algo interessante',
 ]) assert(html.includes(text), `Missing content: ${text}`);
+
+for (const text of ['Tata Consultancy Services', 'Golden Tulip', 'Exército Brasileiro']) {
+  assert(!html.includes(text), `Unexpected older experience: ${text}`);
+}
 
 for (const match of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
   const url = match[1];

@@ -66,6 +66,7 @@ export const projects: Project[] = [
     achievement: 'Cálculo de comissões: de ~15 min para segundos',
     repository: null,
     demo: null,
+    featured: true,
     freelance: true,
   },
   {

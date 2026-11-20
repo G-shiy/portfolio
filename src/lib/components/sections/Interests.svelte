@@ -170,6 +170,19 @@
     }
   }
 
+  @media (max-width: 75rem) {
+    .interests-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+
+    .interest-category.narratives,
+    .interest-category.computing,
+    .interest-category.creativity {
+      grid-column: 1 / -1;
+    }
+  }
+
   @media (max-width: 62.5rem) {
     .interests-composition {
       grid-template-columns: minmax(200px, .7fr) minmax(0, 1.3fr);

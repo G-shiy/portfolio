@@ -1,150 +1,218 @@
 <script lang="ts">
   import { base } from '$app/paths';
   import { profile } from '$lib/data/profile';
-  import { interests } from '$lib/data/interests';
 </script>
+
 <section class="section container about" id="sobre" aria-labelledby="about-title">
   <header class="about-header">
-    <h2 id="about-title">Entender antes<br>de implementar.</h2>
+    <h2 id="about-title">Entender antes de implementar.</h2>
   </header>
 
-  <div class="about-narrative">
-    <div class="narrative-text">
-      {#each profile.about as paragraph}
-        <p>{paragraph}</p>
-      {/each}
-    </div>
+  <div class="narrative-text">
+    {#each profile.about as paragraph}
+      <p>{paragraph}</p>
+    {/each}
   </div>
 
-  <div class="about-trajectory">
-    <h3>Trajetória</h3>
+  <section class="about-trajectory" aria-labelledby="trajectory-title">
+    <h3 id="trajectory-title">Trajetória</h3>
     <div class="trajectory-content">{@html profile.trajectory}</div>
-    <p class="resume-hint">Detalhes completos no <a href={`${base}${profile.resume}`} download>currículo em PDF</a>.</p>
-  </div>
+  </section>
 
-  <div class="about-education">
-    <h3>Formação</h3>
-    <ul>
-      {#each profile.education as item}
-        <li>
-          <strong>{item.institution}</strong>: {item.course} ({item.period}) · {item.status}
-        </li>
+  <section class="about-education" aria-labelledby="education-title">
+    <h3 id="education-title">Formação</h3>
+    <div>
+      <ul>
+        {#each profile.education as item}
+          <li>
+            <strong>{item.institution}</strong>
+            <span class="education-course">{item.course}</span>
+            <span class="education-meta">{item.period} · {item.status}</span>
+          </li>
+        {/each}
+      </ul>
+    </div>
+  </section>
+
+  <section class="about-languages" aria-labelledby="languages-title">
+    <h3 id="languages-title">Idiomas</h3>
+    <ul class="languages-list">
+      {#each profile.languages as language (language)}
+        <li>{language}</li>
       {/each}
     </ul>
-    <p class="languages">{profile.languages.join(' · ')}</p>
-  </div>
+  </section>
 
-  <div class="about-interests">
-    <h3>Fora do editor</h3>
-    <p class="interests-intro">O que me interessa quando não estou escrevendo código. Curiosidades, referências e pequenas obsessões.</p>
-
-    <div class="interests-groups">
-      <article class="interest-group" data-group="narrativas">
-        <header>
-          <span class="group-label">Narrativas e universos</span>
-        </header>
-        <div class="group-content">
-          <p>Gosto de exploração, construção de mundos, atmosferas densas, personagens complexos e escolhas com consequências reais.</p>
-          <ul class="group-highlights">
-            <li>Clair Obscur: Expedition 33</li>
-            <li>Elden Ring</li>
-            <li>Dark Souls</li>
-            <li>Fullmetal Alchemist: Brotherhood</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="interest-group" data-group="computacao">
-        <header>
-          <span class="group-label">Computação e personalização</span>
-        </header>
-        <div class="group-content">
-          <p>Tenho curiosidade por ferramentas configuráveis, ambientes de desenvolvimento adaptáveis e objetos com identidade própria.</p>
-          <ul class="group-highlights">
-            <li>Linux, Fedora, KDE, Niri</li>
-            <li>Neovim, tmux, Fish shell</li>
-            <li>Computadores retrô, terminais, teclados mecânicos</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="interest-group" data-group="criatividade">
-        <header>
-          <span class="group-label">Criatividade e cotidiano</span>
-        </header>
-        <div class="group-content">
-          <p>Escrevo, leio fantasia e ficção científica, construo mundos e deixo a música acompanhar o trabalho e as pausas.</p>
-          <ul class="group-highlights">
-            <li>Escrita e worldbuilding</li>
-            <li>Leitura densa e consequente</li>
-            <li>Música como camada de contexto</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-  </div>
+  <p class="resume-hint">Detalhes completos no <a href={`${base}${profile.resume}`} download>currículo em PDF</a>.</p>
 </section>
+
 <style>
+  .about {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--column-gap);
+    row-gap: clamp(3.5rem, 7vw, 6rem);
+  }
+
   .about-header {
-    margin-bottom: var(--space-12);
-    text-align: left;
+    grid-column: 1 / span 4;
+    align-self: start;
   }
 
   h2 {
-    font: 300 var(--text-heading) / 1.05 var(--font-display);
-    letter-spacing: -.035em;
-    margin-bottom: var(--space-4);
+    max-width: 12ch;
+    margin: 0;
+    font: 300 clamp(2.75rem, 3.6vw, 3.6rem) / 1.04 var(--font-display);
+    letter-spacing: -.025em;
   }
 
   h3 {
-    font: 400 var(--text-subheading) / 1.15 var(--font-display);
+    margin: 0;
+    font: 400 clamp(1.75rem, 2.2vw, 2.125rem) / 1.2 var(--font-display);
     letter-spacing: -.02em;
     color: var(--text-primary);
-    margin-bottom: var(--space-5);
   }
 
   .narrative-text {
-    margin-bottom: var(--space-16);
+    grid-column: 5 / -1;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-8);
   }
 
-  .narrative-text p {
-    max-width: var(--measure-wide);
-    color: var(--text-secondary);
-    line-height: var(--leading-relaxed);
-    font-size: var(--text-md);
-  }
-
-  .narrative-text p + p {
-    margin-top: var(--space-7);
-  }
-
-  .about-trajectory {
-    margin-bottom: var(--space-16);
-    padding-bottom: var(--space-12);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
+  .narrative-text p,
   .trajectory-content {
     color: var(--text-secondary);
     line-height: var(--leading-relaxed);
-    max-width: var(--measure-wide);
     font-size: var(--text-md);
+    margin: 0;
+  }
+
+  .narrative-text p:first-child,
+  .narrative-text p:last-child {
+    grid-column: 1 / -1;
+    max-width: 72ch;
+  }
+
+  .narrative-text p:nth-child(2) {
+    grid-column: 1 / span 5;
+  }
+
+  .narrative-text p:nth-child(3) {
+    grid-column: 6 / span 3;
+  }
+
+  .about-trajectory {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    column-gap: var(--column-gap);
+    row-gap: var(--space-6);
+    padding-top: var(--space-10);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .about-trajectory h3 {
+    grid-column: 1;
+  }
+
+  .trajectory-content {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-8);
   }
 
   :global(.trajectory-content strong) {
     color: var(--text-primary);
+    font-weight: 500;
   }
 
   :global(.trajectory-content p) {
-    margin-bottom: var(--space-5);
+    margin: 0;
   }
 
-  :global(.trajectory-content p:last-child) {
-    margin-bottom: 0;
+  :global(.trajectory-content p:first-child) {
+    grid-column: 1 / -1;
+    max-width: 64ch;
+    color: var(--text-muted);
+  }
+
+  :global(.trajectory-content p:nth-child(2n + 2)) {
+    grid-column: 1;
+  }
+
+  :global(.trajectory-content p:nth-child(2n + 3)) {
+    grid-column: 2;
+  }
+
+  .about-education {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    column-gap: var(--column-gap);
+    align-items: start;
+  }
+
+  .about-education ul {
+    list-style: none;
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-8);
+    padding: 0;
+    margin: 0;
+  }
+
+  .about-education li {
+    color: var(--text-secondary);
+    line-height: var(--leading-body);
+    font-size: var(--text-md);
+  }
+
+  .about-education strong {
+    display: block;
+    margin-bottom: var(--space-2);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .education-course {
+    display: block;
+  }
+
+  .education-meta {
+    display: block;
+    margin-top: var(--space-2);
+    font: var(--text-meta) / 1.6 var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .about-languages {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    column-gap: var(--column-gap);
+    align-items: start;
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .languages-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-8);
+    grid-column: 2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-secondary);
+    font-size: var(--text-md);
+    line-height: var(--leading-body);
   }
 
   .resume-hint {
-    margin-top: var(--space-8);
+    grid-column: 4 / -1;
     font: var(--text-meta) / 1.6 var(--font-mono);
     color: var(--text-muted);
   }
@@ -159,142 +227,106 @@
     color: var(--accent-hover);
   }
 
-  .about-education {
-    margin-bottom: var(--space-16);
-    padding-bottom: var(--space-12);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .about-education ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .about-education li {
-    color: var(--text-secondary);
-    margin-top: var(--space-5);
-    line-height: var(--leading-relaxed);
-    font-size: var(--text-md);
-  }
-
-  .about-education li:first-child {
-    margin-top: 0;
-  }
-
-  .about-education strong {
-    color: var(--text-primary);
-  }
-
-  .languages {
-    margin-top: var(--space-7);
-    font: var(--text-meta) / 1.6 var(--font-mono);
-    color: var(--text-muted);
-  }
-
-  /* Fora do editor - grouped editorial layout */
-  .about-interests {
-    margin-top: var(--space-4);
-  }
-
-  .interests-intro {
-    max-width: var(--measure-body);
-    color: var(--text-secondary);
-    margin-bottom: var(--space-10);
-    font-size: var(--text-label);
-    line-height: var(--leading-relaxed);
-  }
-
-  .interests-groups {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--column-gap);
-  }
-
-  .interest-group {
-    background: var(--surface-raised);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: var(--space-8);
-    transition: border-color var(--motion-base) var(--ease-precise);
-  }
-
-  .interest-group:hover {
-    border-color: var(--border-strong);
-  }
-
-  .group-label {
-    display: inline-block;
-    font: var(--text-meta) / 1.6 var(--font-mono);
-    color: var(--accent-primary);
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    margin-bottom: var(--space-5);
-  }
-
-  .group-content p {
-    color: var(--text-secondary);
-    line-height: var(--leading-relaxed);
-    margin-bottom: var(--space-6);
-    font-size: var(--text-sm);
-  }
-
-  .group-highlights {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .group-highlights li {
-    font: var(--text-sm) / 1.5 var(--font-body);
-    color: var(--text-secondary);
-    padding-left: var(--space-4);
-    position: relative;
-  }
-
-  .group-highlights li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--accent-primary);
-    font: var(--text-meta) var(--font-mono);
-  }
-
   @media (max-width: 62.5rem) {
-    .interests-groups {
-      grid-template-columns: 1fr;
-      gap: var(--space-8);
+    .about {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      row-gap: var(--space-10);
     }
 
-    .interest-group {
-      padding: var(--space-6);
+    .about-header {
+      grid-column: 1 / span 2;
+    }
+
+    .narrative-text {
+      grid-column: 3 / -1;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-6);
+    }
+
+    .narrative-text p:nth-child(2) {
+      grid-column: 1 / span 4;
+    }
+
+    .narrative-text p:nth-child(3) {
+      grid-column: 5 / span 2;
+    }
+
+    .about-trajectory {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 6fr);
+    }
+
+    .about-education {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 6fr);
+    }
+
+    .about-languages {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 6fr);
+    }
+
+    .about-education ul {
+      gap: var(--space-6);
     }
   }
 
   @media (max-width: 42.5rem) {
-    .about-header {
-      margin-bottom: var(--space-8);
+    .about {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-10);
+    }
+
+    .about-header,
+    .narrative-text,
+    .about-trajectory,
+    .about-education,
+    .about-languages {
+      grid-column: 1;
+    }
+
+    .narrative-text p:nth-child(2),
+    .narrative-text p:nth-child(3) {
+      grid-column: 1;
     }
 
     h2 {
-      font-size: clamp(2.5rem, 10vw, 3.75rem);
+      max-width: 13ch;
+      font-size: clamp(2.5rem, 10vw, 3.25rem);
+    }
+
+    .narrative-text,
+    .trajectory-content {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    .narrative-text p,
+    :global(.trajectory-content p:first-child),
+    :global(.trajectory-content p:nth-child(2n + 2)),
+    :global(.trajectory-content p:nth-child(2n + 3)) {
+      grid-column: 1;
     }
 
     .about-trajectory,
-    .about-education {
-      margin-bottom: var(--space-12);
-      padding-bottom: var(--space-8);
+    .about-education,
+    .about-languages {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      padding-top: var(--space-8);
     }
 
-    .interests-groups {
+    .trajectory-content,
+    .about-education ul,
+    .languages-list {
+      grid-column: 1;
+    }
+
+    .about-education ul {
+      grid-template-columns: 1fr;
       gap: var(--space-6);
     }
 
-    .interest-group {
-      padding: var(--space-5);
+    .resume-hint {
+      grid-column: 1;
     }
   }
 </style>

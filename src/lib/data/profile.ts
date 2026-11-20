@@ -4,7 +4,7 @@ export const profile = {
   role: 'Software Engineer: Backend, Infraestrutura, DevOps',
   location: 'São José dos Campos, SP',
   introduction:
-    'Sou desenvolvedor de software, com experiência em backend, automação e infraestrutura. Atualmente, estou aprofundando meus conhecimentos em DevOps, SRE e Platform Engineering.',
+    'Sou desenvolvedor de software com experiência em backend, automação e infraestrutura. Hoje aprofundo meus estudos em DevOps, SRE e Platform Engineering.',
   about: [
     'Sou uma pessoa curiosa por natureza. Gosto de entender o que acontece por trás das coisas, especialmente quando envolvem tecnologia.',
     'Minha experiência começou com desenvolvimento de software, principalmente backend, mas meu interesse sempre foi além de escrever APIs. Gosto de compreender como sistemas se comunicam, como são implantados, monitorados e mantidos.',
@@ -12,19 +12,10 @@ export const profile = {
     'Também gosto de explorar assuntos completamente diferentes. Às vezes estou estudando alguma ferramenta Linux; em outras, jogando RPG, lendo ou tentando organizar uma nova ideia para uma história.',
   ],
   trajectory: `
-Minha trajetória passa por desenvolvimento backend, automação e infraestrutura.
-
-Em <strong>Highlands Camps Brasil</strong> (desde fev. 2026), atuo como Desenvolvedor Full Stack: plataforma operacional em Go, PostgreSQL, Svelte 5, SQLC e Goose, com autenticação, Docker e Traefik.
-
-Na <strong>Crediclass</strong> (mar. a jun. 2026, freelancer), fui Desenvolvedor Full Stack / Cloud Engineer: sistema de comissões com Go, Gin, SQLC, HTMX e Templ; infraestrutura AWS com Terraform (EC2 Auto Scaling, RDS Multi-AZ, S3, CloudFront, WAF) e CI/CD com GitHub Actions (deploy blue/green). Redução do processamento de comissões de ~15 min para segundos.
-
-Na <strong>Curva</strong> (ago. 2025 a mar. 2026), Desenvolvedor Backend Java/Spring Boot: autenticação, autorização, segurança, módulos de negócio, auditoria, integração AWS S3.
-
-Em projeto via <strong>Tata Consultancy Services</strong> (jul. a ago. 2025, freelancer), Desenvolvedor Backend Go: observabilidade com Prometheus, Grafana, logs estruturados (Zap), circuit breaker, RabbitMQ, concorrência, worker pools.
-
-No <strong>Golden Tulip</strong> (fev. 2024 a jun. 2025), Analista de Automação e Processos Financeiros: sistema financeiro em Python/Flask/React, automações com Pandas/Selenium, integrações ERP e APIs.
-
-No <strong>Exército Brasileiro · 6º BIL</strong> (mar. 2023 a fev. 2024), Soldado de Comunicações: sistemas administrativos JavaFX/Spring Boot, automação Python, reorganização de servidor Samba.
+<p>Minha trajetória passa por desenvolvimento backend, automação e infraestrutura.</p>
+<p>Em <strong>Highlands Camps Brasil</strong> (desde fev. 2026), atuo como Desenvolvedor Full Stack: plataforma operacional em Go, PostgreSQL, Svelte 5, SQLC e Goose, com autenticação, Docker e Traefik. Durante uma semana, também atuei como tradutor junto à equipe americana.</p>
+<p>Na <strong>Crediclass</strong> (mar. a jun. 2026, freelancer), fui Desenvolvedor Full Stack / Cloud Engineer: sistema de comissões com Go, Gin, SQLC, HTMX e Templ; infraestrutura AWS com Terraform (EC2 Auto Scaling, RDS Multi-AZ, S3, CloudFront, WAF) e CI/CD com GitHub Actions (deploy blue/green). Redução do processamento de comissões de ~15 min para segundos.</p>
+<p>Na <strong>Curva</strong> (ago. 2025 a mar. 2026), Desenvolvedor Backend Java/Spring Boot: autenticação, autorização, segurança, módulos de negócio, auditoria, integração AWS S3.</p>
 `,
   education: [
     { institution: 'FIAP', course: 'Análise e Desenvolvimento de Sistemas', period: 'ago. 2024 a ago. 2026', status: 'Concluído' },
