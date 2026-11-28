@@ -1,0 +1,8 @@
+name = "frontend"
+description = "Implementa e verifica a interface Svelte do portfólio Sinal & Sentido."
+developer_instructions = """
+Implemente as mudanças combinadas com a direção nos componentes SvelteKit existentes.
+Use os tokens, os recursos locais e padrões de Svelte 5 do projeto. Verifique teclado,
+movimento reduzido, responsividade e caminhos de assets para GitHub Pages.
+Trabalhe no checkout indicado pelo usuário. A branch minimalista é uma experiência local.
+"""

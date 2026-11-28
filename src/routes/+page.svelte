@@ -41,7 +41,7 @@
 <svelte:head>
   <title>Gustavo Siqueira · Software Engineer</title>
   <meta name="description" content={profile.description} />
-  <meta name="theme-color" content="#0b1112" />
+  <meta name="theme-color" content="#171510" />
   <meta name="author" content={profile.name} />
   <link rel="canonical" href={canonical} />
   <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
@@ -66,10 +66,12 @@
   <Header {active} {paused} {reduced} ontoggle={() => (paused = !paused)} />
   <main id="conteudo">
     <Hero />
-    <About />
-    <Interests {enabled} />
-    <Readings />
     <Projects />
+    <About />
+    <div class="container personal-index">
+      <Interests {enabled} />
+      <Readings />
+    </div>
     <Contact />
   </main>
   <footer class="site-footer container">
@@ -77,3 +79,16 @@
     <a href="#inicio">Voltar ao início ↑</a>
   </footer>
 </div>
+
+<style>
+  .personal-index {
+    display: grid;
+    align-items: start;
+    gap: var(--space-8) clamp(2rem, 5vw, 5rem);
+    padding-block: var(--section-space);
+    border-top: 1px solid var(--border-subtle);
+  }
+  @media (min-width: 60rem) {
+    .personal-index { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); }
+  }
+</style>

@@ -26,7 +26,7 @@
 <section class="section container contact" id="contato" aria-labelledby="contact-title">
   <div class="contact-main">
     <h2 id="contact-title">Tem algo interessante em mente?</h2>
-    <p>Gosto de conversar sobre tecnologia, projetos e boas ideias. Se quiser trocar uma ideia, é só chamar.</p>
+    <p>{profile.location}</p>
   </div>
   <div class="contact-links">
     <div class="email-row">
@@ -47,30 +47,25 @@
       <a class="text-link" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow diagonal /></a>
       <a class="text-link" href={`${base}${profile.resume}`} download="Gustavo-Siqueira-Curriculo.pdf">Baixar currículo <Arrow /></a>
     </div>
-    <p class="location">{profile.location}</p>
   </div>
 </section>
 <style>
   .contact {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.65fr);
     gap: var(--column-gap);
     align-items: start;
   }
 
-  .contact-main {
-    padding-top: var(--space-4);
-  }
-
   h2 {
-    font: 300 clamp(2.25rem, 3.8vw, 3.45rem) / 1.08 var(--font-display);
+    font: 400 clamp(2rem, 3.6vw, 3.1rem) / 1.08 var(--font-display);
     letter-spacing: -.025em;
   }
 
   .contact-main > p {
-    margin-top: var(--space-7);
+    margin-top: var(--space-3);
     color: var(--text-secondary);
-    font-size: var(--text-lg);
+    font-size: var(--text-sm);
     line-height: var(--leading-relaxed);
     max-width: 50ch;
   }
@@ -141,17 +136,16 @@
   .copy-email:active { transform: scale(.97); }
 
   .copy-status {
-    min-height: 1.6em;
-    margin-top: var(--space-2);
+    margin: 0;
     color: var(--accent-primary);
     font: var(--text-meta) / 1.6 var(--font-mono);
   }
 
   .contact-links .actions {
-    margin-top: var(--space-6);
+    margin-top: var(--space-2);
     display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
   }
 
   .contact-links .actions .text-link {
@@ -165,42 +159,9 @@
     background: var(--surface-raised);
   }
 
-  .contact-links .location {
-    margin-top: var(--space-8);
-    font: var(--text-meta) / 1.6 var(--font-mono);
-    color: var(--text-muted);
+  @media (max-width: 50rem) {
+    .contact { grid-template-columns: 1fr; gap: var(--space-4); }
   }
-
-  @media (max-width: 62.5rem) {
-    .contact {
-      grid-template-columns: 1fr;
-      gap: var(--space-12);
-    }
-
-    .contact-main {
-      padding-top: 0;
-    }
-
-    .contact-links .actions {
-      flex-direction: row;
-      flex-wrap: wrap;
-    }
-  }
-
-  @media (max-width: 42.5rem) {
-    h2 {
-      font-size: clamp(2.75rem, 11vw, 3.75rem);
-    }
-
-    .contact-main > p {
-      font-size: var(--text-md);
-    }
-
-    .contact-links .actions {
-      flex-direction: column;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .email,
     .copy-email,

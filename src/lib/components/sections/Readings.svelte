@@ -2,10 +2,29 @@
   import { storyReadingSeries, studyReadingGroups } from '$lib/data/readings';
 </script>
 
-<section class="section container readings" id="leituras" aria-labelledby="readings-title">
-  <header class="section-heading">
+<section class="readings" id="leituras" aria-labelledby="readings-title">
+  <header class="reading-heading">
     <h2 id="readings-title">Biblioteca.</h2>
-    <p>Livros para estudar com atenção e histórias para habitar por algum tempo.</p>
+      <div class="drawing-note">
+        <svg class="renaissance-plate" viewBox="0 0 440 230" fill="none" role="img" aria-label="Desenho geométrico de linhas, círculos e eixos">
+          <g class="plate-fine" stroke="currentColor" stroke-width=".8">
+            <path d="M20 115h400M220 14v202M62 30l316 170M62 200 378 30" />
+            <circle cx="220" cy="115" r="88" />
+            <circle cx="220" cy="115" r="64" stroke-dasharray="2 5" />
+            <circle cx="220" cy="115" r="34" />
+            <path d="M132 115a88 88 0 0 1 176 0M156 115a64 64 0 0 0 128 0" />
+            <path d="m220 27 8 88-8 88-8-88 8-88Zm-88 88 88-8 88 8-88 8-88-8Z" />
+            <path d="M58 26h30M58 26v30M382 174h-30m30 0v30" />
+            <path d="M104 210h64m168-190h-64" stroke-dasharray="3 4" />
+          </g>
+          <g class="plate-marks" fill="currentColor">
+            <circle cx="220" cy="27" r="2.5" />
+            <circle cx="308" cy="115" r="2.5" />
+            <circle cx="220" cy="203" r="2.5" />
+            <circle cx="132" cy="115" r="2.5" />
+          </g>
+        </svg>
+      </div>
   </header>
 
   <div class="reading-layout">
@@ -80,38 +99,17 @@
         </ul>
       </details>
 
-      <div class="drawing-note">
-        <svg class="renaissance-plate" viewBox="0 0 440 230" fill="none" role="img" aria-label="Desenho geométrico de linhas, círculos e eixos">
-          <g class="plate-fine" stroke="currentColor" stroke-width=".8">
-            <path d="M20 115h400M220 14v202M62 30l316 170M62 200 378 30" />
-            <circle cx="220" cy="115" r="88" />
-            <circle cx="220" cy="115" r="64" stroke-dasharray="2 5" />
-            <circle cx="220" cy="115" r="34" />
-            <path d="M132 115a88 88 0 0 1 176 0M156 115a64 64 0 0 0 128 0" />
-            <path d="m220 27 8 88-8 88-8-88 8-88Zm-88 88 88-8 88 8-88 8-88-8Z" />
-            <path d="M58 26h30M58 26v30M382 174h-30m30 0v30" />
-            <path d="M104 210h64m168-190h-64" stroke-dasharray="3 4" />
-          </g>
-          <g class="plate-marks" fill="currentColor">
-            <circle cx="220" cy="27" r="2.5" />
-            <circle cx="308" cy="115" r="2.5" />
-            <circle cx="220" cy="203" r="2.5" />
-            <circle cx="132" cy="115" r="2.5" />
-          </g>
-        </svg>
-      </div>
+
     </div>
   </div>
 </section>
 
 <style>
-  .reading-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(17rem, .75fr);
-    gap: clamp(var(--space-8), 6vw, var(--space-16));
-    align-items: start;
-  }
-
+  .reading-heading { position: relative; margin-bottom: var(--space-5); }
+  h2 { font: 400 var(--text-subheading)/1.1 var(--font-display); }
+  .reading-layout { display: grid; }
+  .drawing-note { position: absolute; inset: 50% 0 auto auto; width: 4.5rem; transform: translateY(-50%); }
+  .renaissance-plate { width: 100%; color: var(--accent-primary); }
   .reading-collection,
   .story-column,
   .study-groups,
@@ -279,21 +277,6 @@
     font: var(--text-xs) / 1.5 var(--font-mono);
   }
 
-  .drawing-note {
-    position: relative;
-    display: grid;
-    place-items: center;
-    padding: var(--space-2) var(--space-2) var(--space-4);
-  }
-
-  .renaissance-plate {
-    inline-size: min(100%, 11rem);
-    min-inline-size: 0;
-    color: color-mix(in srgb, var(--color-copper-400) 76%, var(--color-fog-400));
-    opacity: .7;
-    transition: opacity var(--motion-base) var(--ease-precise), transform var(--motion-slow) var(--ease-soft);
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .collection-heading:hover .collection-title h3 { color: var(--accent-primary); }
     .study-group li:hover {
@@ -317,37 +300,10 @@
     }
   }
 
-  @media (max-width: 62.5rem) {
-    .reading-layout {
-      grid-template-columns: minmax(0, 1.15fr) minmax(15rem, .85fr);
-      gap: var(--space-8);
-    }
-
-    .study-groups {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
-    }
-
-    .renaissance-plate { max-inline-size: 10rem; }
+  .story-collection { border-top: 0; }
+  @media (max-width: 35rem) {
+    .study-groups { grid-template-columns: 1fr; }
   }
-
-  @media (max-width: 42.5rem) {
-    .reading-layout {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-10);
-    }
-
-    .study-groups {
-      gap: var(--space-6);
-    }
-
-    .renaissance-plate { max-inline-size: 9rem; }
-  }
-
-  @media (max-width: 24rem) {
-    .renaissance-plate { max-inline-size: 8rem; }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .study-group li,
     .study-group li::before,

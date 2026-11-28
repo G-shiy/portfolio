@@ -25,290 +25,162 @@
 </script>
 <section class="hero container" id="inicio" aria-labelledby="name">
   <div class="hero-layout">
+    <p class="role-line">Engenharia de software</p>
+    <h1 id="name">Gustavo <em>Siqueira</em></h1>
     <div class="intro">
-      <p class="role-line">Engenharia de software <span aria-hidden="true">·</span> Backend e infraestrutura</p>
-      <h1 id="name">Olá, sou <em>Gustavo.</em></h1>
-      <p class="hero-tagline">Gosto de entender como as coisas funcionam e de construir coisas que façam sentido.</p>
-      <p class="hero-copy">Backend, automação e infraestrutura. Hoje aprofundo meus estudos em DevOps, SRE e Platform Engineering.</p>
+      <p class="hero-tagline">Trabalho com backend, automação e infraestrutura.</p>
+      <p class="hero-copy">Gosto de entender como os sistemas funcionam. Hoje estudo DevOps, SRE e Platform Engineering.</p>
       <div class="actions">
         <a class="button" href="#projetos">Ver projetos <Arrow /></a>
         <a class="text-link" href="https://github.com/G-shiy" target="_blank" rel="noopener">GitHub <Arrow diagonal /></a>
       </div>
     </div>
+    <figure class="hero-photo-figure">
+      <button
+        type="button"
+        class="hero-photo-frame"
+        aria-label="Ver uma versão artística do retrato de Gustavo Siqueira"
+        onpointerenter={handlePortraitPointerEnter}
+        onpointerleave={restoreOriginalPortrait}
+        onfocus={showRandomPortrait}
+        onblur={restoreOriginalPortrait}
+        onclick={showRandomPortrait}
+      >
+        <img src={portraitSrc} alt="Retrato de Gustavo Siqueira." class="hero-photo"
+          loading="eager" decoding="async" fetchpriority="high" width="1254" height="1254" />
+      </button>
+    </figure>
 
-    <div class="hero-photo-wrap">
-      <figure class="hero-photo-figure">
-        <button
-          type="button"
-          class="hero-photo-frame"
-          aria-label="Retrato de Gustavo Siqueira. Passe o mouse ou use o teclado para ver uma versão artística aleatória."
-          onpointerenter={handlePortraitPointerEnter}
-          onpointerleave={restoreOriginalPortrait}
-          onfocus={() => showRandomPortrait()}
-          onblur={restoreOriginalPortrait}
-          onclick={showRandomPortrait}
-        >
-          <img
-            src={portraitSrc}
-            alt="Retrato de Gustavo Siqueira."
-            class="hero-photo"
-            loading="eager"
-            decoding="async"
-            fetchpriority="high"
-            width="1254"
-            height="1254"
-          />
-        </button>
-        <figcaption class="photo-caption">
-          <span>Gustavo Siqueira</span>
-          <span class="photo-note">Retrato pessoal</span>
-        </figcaption>
-      </figure>
-    </div>
+    <svg class="horizon" aria-hidden="true" viewBox="0 0 1200 112" preserveAspectRatio="none" focusable="false">
+      <circle class="sun" cx="776" cy="72" r="24" />
+      <path class="far-ridge" d="M0 95 Q164 107 309 78 T555 87 Q644 101 769 67 Q850 46 963 73 T1200 73 V112 H0Z" />
+      <path class="near-ridge" d="M0 104 C162 122 291 89 418 83 S566 60 633 74 C727 103 824 120 970 91 S1115 52 1200 58 V112 H0Z" />
+      <path class="crest" d="M228 101 Q330 85 418 83 C525 79 566 60 633 74 M925 99 Q1006 83 1073 66" />
+    </svg>
   </div>
 </section>
+
 <style>
   .hero {
     position: relative;
-    padding-block: clamp(28px, 3.8vw, 52px) var(--space-8);
+    padding-block: clamp(1.5rem, 4vw, 3.25rem) 0;
   }
 
   .hero-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
-    gap: clamp(var(--space-8), 5vw, var(--space-16));
-    align-items: center;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr);
+    grid-template-areas: "role portrait" "name portrait" "intro portrait";
+    column-gap: clamp(2rem, 6vw, 6rem);
+    align-content: center;
     position: relative;
-  }
-
-  h1 {
-    font: 300 var(--hero-name-size) / .92 var(--font-display);
-    letter-spacing: -.04em;
-    margin: 0;
+    isolation: isolate;
+    padding-bottom: clamp(3.25rem, 6vw, 5rem);
   }
 
   .role-line {
-    margin-bottom: var(--space-3);
-    color: var(--text-muted);
-    font-size: var(--text-label);
-    letter-spacing: .015em;
+    grid-area: role;
+    align-self: end;
+    margin-bottom: var(--space-4);
+    color: var(--accent-primary);
+    font: var(--text-meta)/1.5 var(--font-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    grid-area: name;
+    align-self: end;
+    font: 300 clamp(4.25rem, 7.8vw, 7rem)/.9 var(--font-display);
+    letter-spacing: -.055em;
   }
 
   h1 em {
+    display: block;
+    font-weight: inherit;
     color: var(--accent-primary);
-    font-weight: 300;
   }
 
+  .intro { grid-area: intro; }
   .hero-tagline {
     margin-top: var(--space-5);
     color: var(--text-primary);
-    font-size: clamp(1.15rem, 1.7vw, 1.45rem);
-    line-height: 1.35;
-    max-width: 55ch;
+    font-size: var(--text-lg);
+    line-height: 1.4;
   }
-
   .hero-copy {
-    max-width: 52ch;
-    margin-top: var(--space-4);
+    max-width: 48ch;
+    margin-top: var(--space-2);
     color: var(--text-secondary);
     font-size: var(--text-md);
-    line-height: var(--leading-relaxed);
+    line-height: 1.55;
   }
-
-  .actions {
-    margin-top: var(--space-10);
-  }
-
-  .hero-photo-wrap {
-    display: grid;
-    align-items: center;
-    justify-items: end;
-  }
+  .actions { margin-top: var(--space-5); }
 
   .hero-photo-figure {
-    margin: 0;
-    position: relative;
-    width: min(100%, 300px);
-    min-width: 0;
+    grid-area: portrait;
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 20rem);
   }
-
   .hero-photo-frame {
-    position: relative;
     display: block;
     width: 100%;
-    aspect-ratio: 3 / 4;
-    padding: 11px;
+    aspect-ratio: 5 / 6;
+    padding: clamp(5px, .7vw, 9px);
     appearance: none;
-    color: inherit;
-    font: inherit;
-    text-align: inherit;
     cursor: pointer;
     background:
-      linear-gradient(112deg, rgba(214, 177, 130, .11), transparent 17% 82%, rgba(0, 0, 0, .38)),
-      repeating-linear-gradient(91deg, transparent 0 7px, rgba(234, 207, 170, .018) 7px 8px),
-      linear-gradient(135deg, #49382c 0%, #241c17 34%, #38291f 66%, #1b1714 100%);
-    border: 1px solid rgba(201, 154, 119, .28);
-    box-shadow:
-      0 30px 72px rgba(0, 0, 0, .38),
-      inset 0 1px 0 rgba(242, 220, 185, .12),
-      inset 0 -1px 0 rgba(0, 0, 0, .7);
+      repeating-linear-gradient(92deg, transparent 0 5px, rgb(230 207 174 / .04) 5px 6px),
+      linear-gradient(125deg, #48382b, #271e17 34%, #38291e 75%, #201915);
+    border: 1px solid var(--border-strong);
+    outline: 1px solid rgb(201 154 119 / .26);
+    outline-offset: -4px;
+    box-shadow: var(--shadow-panel);
   }
-
-  .hero-photo-frame:focus-visible {
-    outline: 2px solid var(--accent-primary);
-    outline-offset: 5px;
-  }
-
-  .hero-photo-frame::before,
-  .hero-photo-frame::after {
-    content: '';
-    position: absolute;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  .hero-photo-frame::before {
-    inset: 4px;
-    border: 1px solid rgba(201, 154, 119, .34);
-  }
-
-  .hero-photo-frame::after {
-    inset: 8px;
-    box-shadow: inset 0 0 0 1px rgba(8, 9, 8, .62);
-  }
-
+  .hero-photo-frame:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
   .hero-photo {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center 30%;
-    border: 1px solid rgba(239, 225, 202, .14);
     background: var(--surface-raised);
-    transition:
-      opacity var(--motion-photo-enter) var(--ease-photo),
-      transform var(--motion-photo-enter) var(--ease-photo);
   }
 
-  .photo-caption {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-3);
-    margin-top: var(--space-3);
+  .horizon {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    width: 100%;
+    height: clamp(3rem, 6.7vw, 6rem);
+    pointer-events: none;
   }
-
-  .photo-caption span {
-    font: var(--text-meta) var(--font-mono);
-    color: var(--text-muted);
-  }
-
-  .photo-caption .photo-note {
-    font: var(--text-label) / 1.4 var(--font-body);
-    color: var(--text-secondary);
-  }
+  .sun { fill: var(--accent-primary); opacity: .7; }
+  .far-ridge { fill: color-mix(in srgb, var(--accent-primary) 22%, var(--surface-page)); }
+  .near-ridge { fill: color-mix(in srgb, var(--accent-primary) 11%, var(--surface-page)); }
+  .crest { fill: none; stroke: var(--accent-primary); opacity: .45; stroke-width: 1; }
 
   @media (prefers-reduced-motion: no-preference) {
-    h1 {
-      animation: title-arrival var(--motion-title) var(--ease-enter) both;
-    }
-
-    .hero-photo {
-      animation: photo-enter var(--motion-photo-enter) var(--ease-photo) calc(var(--motion-title) * 0.6) both;
-    }
+    h1, .hero-photo-figure { animation: settle var(--motion-reveal) var(--ease-enter) backwards; }
+    .hero-photo-figure { animation-delay: var(--motion-instant); }
   }
-
-  @keyframes title-arrival {
-    from {
-      opacity: .5;
-      transform: translateX(-8px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes photo-enter {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @media (max-width: 62.5rem) {
-    .hero-layout {
-      grid-template-columns: minmax(0, 1.15fr) minmax(220px, .85fr);
-      gap: var(--space-8);
-      text-align: left;
-    }
-
-    .intro {
-      max-width: 52ch;
-      margin-inline: 0;
-    }
-
-    .hero-tagline {
-      max-width: none;
-    }
-
-    .hero-copy {
-      max-width: none;
-    }
-
-    .actions {
-      justify-content: flex-start;
-    }
-
-    .hero-photo-wrap { justify-items: end; }
-
-    .hero-photo-figure {
-      width: min(100%, 280px);
-    }
-
-    .photo-caption {
-      align-items: start;
-      flex-direction: column;
-      gap: var(--space-1);
-    }
+  @keyframes settle {
+    from { opacity: .8; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
   }
 
   @media (max-width: 42.5rem) {
-    .hero { padding-top: var(--space-6); }
-
     .hero-layout {
-      grid-template-columns: 1fr;
-      gap: var(--space-5);
+      grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 33%);
+      grid-template-areas: "role role" "name portrait" "intro intro";
+      gap: var(--space-3) var(--space-2);
+      align-items: center;
     }
-
-    h1 {
-      font-size: clamp(4rem, 18vw, 6.5rem);
-    }
-
-    .hero-tagline { margin-top: var(--space-5); }
-    .actions { margin-top: var(--space-6); }
-
-    .hero-photo-figure {
-      width: min(100%, 164px);
-    }
-
-    .hero-photo-wrap {
-      justify-items: center;
-      order: 1;
-    }
-
-    .actions { align-items: center; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-photo {
-      opacity: 1;
-      transform: none;
-      animation: none;
-    }
+    .role-line { margin-bottom: 0; }
+    h1 { font-size: clamp(3.15rem, 12.5vw, 5rem); align-self: center; }
+    .hero-photo-figure { width: min(100%, 9.5rem); justify-self: end; }
+    .hero-tagline { margin-top: var(--space-2); }
+    .hero-copy { max-width: 44ch; }
+    .horizon { width: 145%; max-width: none; left: -45%; clip-path: inset(0 0 0 31%); }
   }
 </style>

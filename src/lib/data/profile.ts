@@ -32,10 +32,10 @@ export const profile = {
 
 export const navigation = [
   { id: 'inicio', label: 'Início' },
+  { id: 'projetos', label: 'Projetos' },
   { id: 'sobre', label: 'Sobre' },
   { id: 'interesses', label: 'Interesses' },
   { id: 'leituras', label: 'Biblioteca' },
-  { id: 'projetos', label: 'Projetos' },
   { id: 'contato', label: 'Contato' },
 ] as const;
 
