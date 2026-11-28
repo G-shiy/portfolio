@@ -8,6 +8,7 @@
   import Interests from '$lib/components/sections/Interests.svelte';
   import Readings from '$lib/components/sections/Readings.svelte';
   import Projects from '$lib/components/sections/Projects.svelte';
+  import DesertEnding from '$lib/components/sections/DesertEnding.svelte';
   import Contact from '$lib/components/sections/Contact.svelte';
   import StudyField from '$lib/components/motion/StudyField.svelte';
   import displayFont from '$lib/assets/fonts/newsreader-normal.woff2?url';
@@ -73,6 +74,7 @@
       <Readings />
     </div>
     <Contact />
+    <DesertEnding />
   </main>
   <footer class="site-footer container">
     <span>Gustavo Siqueira · Sinal & Sentido</span>
