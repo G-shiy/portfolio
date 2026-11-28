@@ -119,6 +119,8 @@
     pointer-events: none;
     color: var(--accent-primary);
     opacity: .085;
+    -webkit-mask-image: radial-gradient(ellipse 22% 43% at 80% 36%, transparent 0 82%, #000 100%);
+    mask-image: radial-gradient(ellipse 22% 43% at 80% 36%, transparent 0 82%, #000 100%);
   }
 
   svg {
@@ -198,7 +200,11 @@
   }
 
   @media (max-width: 42.5rem) {
-    .study-field { opacity: .065; }
+    .study-field {
+      opacity: .065;
+      -webkit-mask-image: radial-gradient(ellipse 27% 19% at 50% 78%, transparent 0 82%, #000 100%);
+      mask-image: radial-gradient(ellipse 27% 19% at 50% 78%, transparent 0 82%, #000 100%);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

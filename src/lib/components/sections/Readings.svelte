@@ -9,14 +9,14 @@
   </header>
 
   <div class="reading-layout">
-    <article class="reading-collection study-collection" aria-labelledby="study-title">
-      <div class="collection-heading">
-        <span class="collection-mark" aria-hidden="true">A</span>
-        <div>
+    <details class="reading-collection study-collection">
+      <summary class="collection-heading">
+        <div class="collection-title">
           <h3 id="study-title">Formação e ofício</h3>
           <p>Ideias, sistemas e fundamentos que gosto de explorar.</p>
         </div>
-      </div>
+        <span class="collection-toggle" aria-hidden="true">+</span>
+      </summary>
 
       <div class="study-groups">
         {#each studyReadingGroups as group (group.id)}
@@ -45,17 +45,17 @@
           </section>
         {/each}
       </div>
-    </article>
+    </details>
 
     <div class="story-column">
-      <article class="reading-collection story-collection" aria-labelledby="stories-title">
-        <div class="collection-heading">
-          <span class="collection-mark" aria-hidden="true">B</span>
-          <div>
+      <details class="reading-collection story-collection">
+        <summary class="collection-heading">
+          <div class="collection-title">
             <h3 id="stories-title">Histórias e mundos</h3>
           <p>Romances e mundos de ficção para acompanhar com calma.</p>
           </div>
-        </div>
+          <span class="collection-toggle" aria-hidden="true">+</span>
+        </summary>
 
         <ul class="series-list">
           {#each storyReadingSeries as series (series.title)}
@@ -78,7 +78,7 @@
             </li>
           {/each}
         </ul>
-      </article>
+      </details>
 
       <div class="drawing-note">
         <svg class="renaissance-plate" viewBox="0 0 440 230" fill="none" role="img" aria-label="Desenho geométrico de linhas, círculos e eixos">
@@ -120,35 +120,41 @@
   }
 
   .collection-heading {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     gap: var(--space-4);
-    align-items: start;
-    padding-block-end: var(--space-5);
-    border-block-end: 1px solid var(--border-subtle);
+    padding-block: var(--space-4);
+    cursor: pointer;
+    list-style: none;
   }
 
-  .collection-mark {
+  .collection-heading::-webkit-details-marker { display: none; }
+
+  .reading-collection {
+    border-block: 1px solid var(--border-subtle);
+  }
+
+  .collection-toggle {
     display: grid;
     place-items: center;
-    inline-size: 2rem;
-    aspect-ratio: 1;
-    border: 1px solid var(--border-strong);
-    border-radius: 50%;
     color: var(--accent-primary);
-    font: var(--text-xs) / 1 var(--font-mono);
+    font: 300 1.6rem / 1 var(--font-display);
+    transition: rotate var(--motion-fast) var(--ease-enter);
   }
+
+  .reading-collection[open] .collection-toggle { rotate: 45deg; }
 
   .collection-heading h3 {
     margin: 0;
     color: var(--text-primary);
-    font: 400 clamp(1.65rem, 2.3vw, 2.125rem) / 1.12 var(--font-display);
+    font: 400 clamp(1.3rem, 1.8vw, 1.65rem) / 1.12 var(--font-display);
     letter-spacing: -.02em;
   }
 
   .collection-heading p {
     max-inline-size: 42ch;
-    margin-block-start: var(--space-2);
+    margin-block-start: var(--space-1);
     color: var(--text-secondary);
     font-size: var(--text-sm);
     line-height: var(--leading-body);
@@ -158,7 +164,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-8) clamp(var(--space-5), 3vw, var(--space-8));
-    padding-block-start: var(--space-6);
+    padding-block: var(--space-3) var(--space-4);
   }
 
   .study-group h4 {
@@ -180,7 +186,7 @@
 
   .study-group li {
     position: relative;
-    padding-block: .55rem;
+    padding-block: .4rem;
     padding-inline-start: 2rem;
     border-block-end: 1px solid var(--border-subtle);
     color: var(--text-secondary);
@@ -243,17 +249,17 @@
 
   .story-column {
     display: grid;
-    gap: clamp(var(--space-8), 5vw, var(--space-12));
+    gap: 0;
   }
 
   .series-list {
-    padding-block-start: var(--space-3);
+    padding-block-start: 0;
   }
 
   .series-entry {
     display: grid;
     gap: var(--space-1);
-    padding-block: var(--space-4);
+    padding-block: var(--space-3);
     border-block-end: 1px solid var(--border-subtle);
     transition: padding-inline-start var(--motion-fast) var(--ease-precise), border-color var(--motion-fast) var(--ease-precise);
   }
@@ -277,18 +283,19 @@
     position: relative;
     display: grid;
     place-items: center;
-    padding: var(--space-3);
+    padding: var(--space-2) var(--space-2) var(--space-4);
   }
 
   .renaissance-plate {
-    inline-size: min(100%, 27.5rem);
+    inline-size: min(100%, 11rem);
     min-inline-size: 0;
     color: color-mix(in srgb, var(--color-copper-400) 76%, var(--color-fog-400));
-    opacity: .8;
+    opacity: .7;
     transition: opacity var(--motion-base) var(--ease-precise), transform var(--motion-slow) var(--ease-soft);
   }
 
   @media (hover: hover) and (pointer: fine) {
+    .collection-heading:hover .collection-title h3 { color: var(--accent-primary); }
     .study-group li:hover {
       padding-inline-start: 2.25rem;
       color: var(--text-primary);
@@ -321,9 +328,7 @@
       gap: var(--space-6);
     }
 
-    .renaissance-plate {
-      max-inline-size: 22rem;
-    }
+    .renaissance-plate { max-inline-size: 10rem; }
   }
 
   @media (max-width: 42.5rem) {
@@ -336,15 +341,11 @@
       gap: var(--space-6);
     }
 
-    .renaissance-plate {
-      max-inline-size: none;
-    }
+    .renaissance-plate { max-inline-size: 9rem; }
   }
 
   @media (max-width: 24rem) {
-    .renaissance-plate {
-      max-inline-size: 18rem;
-    }
+    .renaissance-plate { max-inline-size: 8rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {

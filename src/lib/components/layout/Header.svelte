@@ -68,7 +68,7 @@
   }
   nav {
     display: flex;
-    gap: var(--space-6);
+    gap: clamp(10px, 1.4vw, var(--space-5));
     margin-left: auto;
   }
   nav a {
@@ -76,7 +76,7 @@
     display: flex;
     align-items: center;
     min-height: 44px;
-    font-size: var(--text-label);
+    font-size: var(--text-sm);
     color: var(--text-secondary);
   }
   nav a::after {
@@ -135,12 +135,17 @@
     nav {
       order: 2;
       width: 100%;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: flex-start;
+      gap: 10px;
       margin: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      overscroll-behavior-inline: contain;
     }
+    nav::-webkit-scrollbar { display: none; }
     nav a {
-      font-size: .8125rem;
+      flex: none;
+      font-size: .8rem;
     }
   }
 </style>

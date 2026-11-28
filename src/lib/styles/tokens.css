@@ -111,10 +111,10 @@
 
 
 :root {
-  --section-space: clamp(56px, 7vw, 104px);
+  --section-space: clamp(40px, 5vw, 68px);
   --measure-compact: 50ch;
-  --hero-name-size: clamp(4.5rem, 8vw, 7.5rem);
-  --nav-height: 88px;
+  --hero-name-size: clamp(4rem, 6.5vw, 6rem);
+  --nav-height: 72px;
   --surface-figure: var(--color-ink-900);
   --surface-note: var(--color-paper-50);
   --text-on-note: var(--color-ink-900);

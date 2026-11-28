@@ -23,13 +23,19 @@
 
     <div class="interests-grid">
       {#each interests as category (category.id)}
-        <article
+        <details
           class="interest-category"
           class:narratives={category.id === 'narrativas'}
           class:computing={category.id === 'computacao'}
           class:creativity={category.id === 'criatividade'}
         >
-          <h3>{category.label}</h3>
+          <summary>
+            <span class="interest-heading">
+              <h3>{category.label}</h3>
+              {#each category.items as item (item.title)}<span class="interest-title">{item.title}</span>{/each}
+            </span>
+            <span class="interest-toggle" aria-hidden="true">+</span>
+          </summary>
           {#each category.items as item (item.title)}
             <div class="interest-item">
               <p>{item.description}</p>
@@ -40,7 +46,7 @@
               </ul>
             </div>
           {/each}
-        </article>
+        </details>
       {/each}
     </div>
   </div>
@@ -49,9 +55,9 @@
 <style>
   .interests-composition {
     display: grid;
-    grid-template-columns: minmax(280px, .8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(150px, .32fr) minmax(0, 1.68fr);
     align-items: start;
-    gap: clamp(var(--space-8), 6vw, var(--space-16));
+    gap: clamp(var(--space-6), 4vw, var(--space-10));
   }
 
   .interests-intro {
@@ -66,7 +72,7 @@
   }
 
   .interests-intro :global(.compass-rose) {
-    width: clamp(5rem, 8vw, 7rem);
+    width: clamp(4rem, 6vw, 5rem);
   }
 
   .orbit-stage {
@@ -76,7 +82,7 @@
     justify-items: center;
     align-content: center;
     min-width: 0;
-    padding: var(--space-4);
+    padding: 0;
   }
 
   .orbit-stage::before {
@@ -90,7 +96,7 @@
   }
 
   .orbit-stage :global(.instrument) {
-    width: min(100%, 400px);
+    width: min(100%, 190px);
     justify-self: center;
   }
 
@@ -98,7 +104,10 @@
     display: flex;
     justify-content: space-between;
     gap: var(--space-3);
-    width: min(100%, 400px);
+    width: min(100%, 190px);
+    flex-direction: column;
+    text-align: center;
+    font-size: .65rem;
     margin-top: var(--space-2);
     color: var(--text-muted);
     font: var(--text-meta) / 1.6 var(--font-mono);
@@ -106,31 +115,45 @@
 
   .interests-grid {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-content: center;
-    gap: clamp(var(--space-8), 4vw, var(--space-10)) var(--space-8);
+    gap: var(--space-6);
   }
 
   .interest-category {
     min-width: 0;
+    border-block-start: 1px solid var(--border-subtle);
   }
 
-  .interest-category.narratives {
-    grid-column: 1 / -1;
-  }
-
+  .interest-category.narratives,
   .interest-category.computing,
-  .interest-category.creativity {
-    grid-column: span 3;
+  .interest-category.creativity { grid-column: auto; }
+
+  .interest-category > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 70px;
+    cursor: pointer;
+    list-style: none;
   }
+
+  .interest-category > summary::-webkit-details-marker { display: none; }
 
   .interest-category h3 {
-    margin: 0 0 var(--space-4);
+    margin: 0;
     color: var(--text-primary);
-    font: 400 clamp(1.65rem, 2.2vw, 2.125rem) / 1.12 var(--font-display);
+    font: 400 clamp(1.25rem, 1.8vw, 1.55rem) / 1.12 var(--font-display);
     letter-spacing: -.02em;
     transition: color var(--motion-base) var(--ease-precise);
   }
+
+  .interest-title { display: block; margin-top: var(--space-1); color: var(--text-muted); font-size: var(--text-xs); line-height: 1.4; }
+  .interest-toggle { color: var(--accent-primary); font: 300 1.4rem / 1 var(--font-display); transition: rotate var(--motion-fast) var(--ease-enter); }
+  .interest-category[open] .interest-toggle { rotate: 45deg; }
+  .interest-item { padding: 0 1.65rem var(--space-4) 0; animation: interest-open var(--motion-base) var(--ease-enter) both; }
+  @keyframes interest-open { from { opacity: 0; translate: 0 -3px; } to { opacity: 1; translate: 0; } }
 
   .interest-item p {
     color: var(--text-secondary);
@@ -161,53 +184,38 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .interest-category:hover h3 {
-      color: var(--accent-primary);
-    }
+    .interest-category:hover h3 { color: var(--accent-primary); }
+    .interest-category > summary:hover .interest-toggle { translate: 0 -1px; }
 
     .highlights li:hover {
       color: var(--text-primary);
     }
   }
 
-  @media (max-width: 75rem) {
-    .interests-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-8);
-    }
-
-    .interest-category.narratives,
-    .interest-category.computing,
-    .interest-category.creativity {
-      grid-column: 1 / -1;
-    }
-  }
-
   @media (max-width: 62.5rem) {
     .interests-composition {
-      grid-template-columns: minmax(200px, .7fr) minmax(0, 1.3fr);
-      gap: var(--space-8);
+      grid-template-columns: minmax(120px, .28fr) minmax(0, 1.72fr);
+      gap: var(--space-6);
     }
 
     .interests-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-8) var(--space-6);
+      gap: var(--space-6);
     }
 
     .interests-intro {
       max-width: 45rem;
     }
 
+    .interest-category.narratives,
     .interest-category.computing,
-    .interest-category.creativity {
-      grid-column: 1 / -1;
-    }
+    .interest-category.creativity { grid-column: auto; }
   }
 
   @media (max-width: 42.5rem) {
     .interests-composition {
       grid-template-columns: 1fr;
-      gap: var(--space-8);
+      gap: var(--space-5);
     }
 
     .interests-intro :global(.compass-rose) {
@@ -220,18 +228,21 @@
 
     .orbit-stage :global(.instrument),
     .orbit-caption {
-      width: min(76vw, 280px);
+      width: min(35vw, 140px);
+      min-width: 112px;
+      margin-inline: auto;
     }
 
-    .interests-grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-8);
-    }
+    .interests-grid { grid-template-columns: 1fr; gap: 0; }
 
     .interest-category.narratives,
     .interest-category.computing,
     .interest-category.creativity {
       grid-column: 1;
     }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .interest-toggle, .interest-item { transition: none; animation: none; }
   }
 </style>

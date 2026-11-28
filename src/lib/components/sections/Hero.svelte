@@ -1,6 +1,5 @@
 <script lang="ts">
   import { base } from '$app/paths';
-  import { profile } from '$lib/data/profile';
   import Arrow from '$lib/components/ui/Arrow.svelte';
 
   const portraitSources = {
@@ -27,11 +26,10 @@
 <section class="hero container" id="inicio" aria-labelledby="name">
   <div class="hero-layout">
     <div class="intro">
-      <p class="role-line">Engenharia de software <span aria-hidden="true">·</span> Backend, infraestrutura e DevOps</p>
+      <p class="role-line">Engenharia de software <span aria-hidden="true">·</span> Backend e infraestrutura</p>
       <h1 id="name">Olá, sou <em>Gustavo.</em></h1>
       <p class="hero-tagline">Gosto de entender como as coisas funcionam e de construir coisas que façam sentido.</p>
-      <p class="hero-copy">{profile.introduction}</p>
-      <p class="hero-personal">Fora do código, gosto de boas histórias, jogos, música e de explorar meu ambiente Linux.</p>
+      <p class="hero-copy">Backend, automação e infraestrutura. Hoje aprofundo meus estudos em DevOps, SRE e Platform Engineering.</p>
       <div class="actions">
         <a class="button" href="#projetos">Ver projetos <Arrow /></a>
         <a class="text-link" href="https://github.com/G-shiy" target="_blank" rel="noopener">GitHub <Arrow diagonal /></a>
@@ -72,13 +70,13 @@
 <style>
   .hero {
     position: relative;
-    padding-block: clamp(40px, 4.5vw, 68px) var(--space-6);
+    padding-block: clamp(28px, 3.8vw, 52px) var(--space-8);
   }
 
   .hero-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
-    gap: var(--column-gap);
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+    gap: clamp(var(--space-8), 5vw, var(--space-16));
     align-items: center;
     position: relative;
   }
@@ -90,7 +88,7 @@
   }
 
   .role-line {
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-3);
     color: var(--text-muted);
     font-size: var(--text-label);
     letter-spacing: .015em;
@@ -102,7 +100,7 @@
   }
 
   .hero-tagline {
-    margin-top: var(--space-7);
+    margin-top: var(--space-5);
     color: var(--text-primary);
     font-size: clamp(1.15rem, 1.7vw, 1.45rem);
     line-height: 1.35;
@@ -111,15 +109,7 @@
 
   .hero-copy {
     max-width: 52ch;
-    margin-top: var(--space-6);
-    color: var(--text-secondary);
-    font-size: var(--text-md);
-    line-height: var(--leading-relaxed);
-  }
-
-  .hero-personal {
-    max-width: 56ch;
-    margin-top: var(--space-6);
+    margin-top: var(--space-4);
     color: var(--text-secondary);
     font-size: var(--text-md);
     line-height: var(--leading-relaxed);
@@ -138,7 +128,7 @@
   .hero-photo-figure {
     margin: 0;
     position: relative;
-    width: min(100%, 360px);
+    width: min(100%, 300px);
     min-width: 0;
   }
 
@@ -270,10 +260,6 @@
       max-width: none;
     }
 
-    .hero-personal {
-      max-width: none;
-    }
-
     .actions {
       justify-content: flex-start;
     }
@@ -281,7 +267,7 @@
     .hero-photo-wrap { justify-items: end; }
 
     .hero-photo-figure {
-      width: min(100%, 340px);
+      width: min(100%, 280px);
     }
 
     .photo-caption {
@@ -292,13 +278,11 @@
   }
 
   @media (max-width: 42.5rem) {
-    .hero {
-      padding-top: var(--space-12);
-    }
+    .hero { padding-top: var(--space-6); }
 
     .hero-layout {
       grid-template-columns: 1fr;
-      gap: var(--space-8);
+      gap: var(--space-5);
     }
 
     h1 {
@@ -306,27 +290,18 @@
     }
 
     .hero-tagline { margin-top: var(--space-5); }
-    .hero-personal { margin-top: var(--space-5); }
-    .actions { margin-top: var(--space-8); }
+    .actions { margin-top: var(--space-6); }
 
     .hero-photo-figure {
-      width: min(100%, 250px);
+      width: min(100%, 164px);
     }
 
     .hero-photo-wrap {
       justify-items: center;
-      order: 0;
+      order: 1;
     }
 
-    .actions {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .button,
-    .text-link {
-      justify-content: center;
-    }
+    .actions { align-items: center; }
   }
 
   @media (prefers-reduced-motion: reduce) {
