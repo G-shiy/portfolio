@@ -8,6 +8,8 @@
     studyB: `${base}/images/gustavo-frame-study-b.webp`,
   } as const;
 
+  const duneLandscape = "                                                  .-''''-.\n                                                 /        \\\n                                                 |        |\n                                                 \\        /\n                           _                      '-.__.-'\n                        _.' '-._                                  _.._\n                    _.-'        '-._                         _.-''    '-._\n              __..-'                '--..__             _..-'             '-.\n       __..--'                             ''--..___..-'                     '._\n  _..-'              _..--''--.._                                              '.\n-'           __..--''            ''--..__           _..---.._\n      __..--'                           ''--..__.-'         ''--..__\n..--''       .   .        .       .                                  ''--..___\n       .          .   .       .          .       .     .        .             '''\n .         .                       .        .             .         .    .\n";
+
   let currentPortrait = $state<keyof typeof portraitSources>('original');
   let portraitSrc = $derived(portraitSources[currentPortrait]);
 
@@ -51,12 +53,9 @@
       </button>
     </figure>
 
-    <svg class="horizon" aria-hidden="true" viewBox="0 0 1200 112" preserveAspectRatio="none" focusable="false">
-      <circle class="sun" cx="776" cy="72" r="24" />
-      <path class="far-ridge" d="M0 95 Q164 107 309 78 T555 87 Q644 101 769 67 Q850 46 963 73 T1200 73 V112 H0Z" />
-      <path class="near-ridge" d="M0 104 C162 122 291 89 418 83 S566 60 633 74 C727 103 824 120 970 91 S1115 52 1200 58 V112 H0Z" />
-      <path class="crest" d="M228 101 Q330 85 418 83 C525 79 566 60 633 74 M925 99 Q1006 83 1073 66" />
-    </svg>
+    <div class="desert-horizon" aria-hidden="true">
+      <pre class="ascii-art">{duneLandscape}</pre>
+    </div>
   </div>
 </section>
 
@@ -74,7 +73,7 @@
     align-content: center;
     position: relative;
     isolation: isolate;
-    padding-bottom: clamp(3.25rem, 6vw, 5rem);
+    padding-bottom: 0;
   }
 
   .role-line {
@@ -120,7 +119,7 @@
     grid-area: portrait;
     align-self: center;
     justify-self: center;
-    width: min(100%, 20rem);
+    width: min(100%, 21rem);
   }
   .hero-photo-frame {
     display: block;
@@ -147,18 +146,26 @@
     background: var(--surface-raised);
   }
 
-  .horizon {
-    position: absolute;
-    z-index: -1;
-    inset: auto 0 0;
-    width: 100%;
-    height: clamp(3rem, 6.7vw, 6rem);
+  .desert-horizon {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+    margin-top: var(--space-5);
+    overflow: hidden;
     pointer-events: none;
   }
-  .sun { fill: var(--accent-primary); opacity: .7; }
-  .far-ridge { fill: color-mix(in srgb, var(--accent-primary) 22%, var(--surface-page)); }
-  .near-ridge { fill: color-mix(in srgb, var(--accent-primary) 11%, var(--surface-page)); }
-  .crest { fill: none; stroke: var(--accent-primary); opacity: .45; stroke-width: 1; }
+  .ascii-art {
+    margin: 0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: clamp(5px, 1.2vw, 12px);
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: pre;
+    color: #B39A70;
+    opacity: 0.8;
+    user-select: none;
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     h1, .hero-photo-figure { animation: settle var(--motion-reveal) var(--ease-enter) backwards; }
@@ -181,6 +188,6 @@
     .hero-photo-figure { width: min(100%, 9.5rem); justify-self: end; }
     .hero-tagline { margin-top: var(--space-2); }
     .hero-copy { max-width: 44ch; }
-    .horizon { width: 145%; max-width: none; left: -45%; clip-path: inset(0 0 0 31%); }
+    .ascii-art { font-size: clamp(5px, 1.45vw, 9px); }
   }
 </style>

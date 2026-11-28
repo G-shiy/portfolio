@@ -66,8 +66,8 @@
   --space-16: 4rem;
   --space-20: 5rem;
   --space-24: 6rem;
-  --layout-gutter: clamp(1.5rem, 5vw, 6rem);
-  --layout-max: 1280px;
+  --layout-gutter: clamp(1.5rem, 4vw, 4rem);
+  --layout-max: 1536px;
   --measure-body: 70ch;
   --measure-wide: 85ch;
   --section-space: clamp(64px, 8vw, 120px);
