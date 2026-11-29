@@ -230,79 +230,79 @@
   [
     {
       "kind": "worm",
-      "text": "                               /==="
+      "text": "                              |  '-----------'  "
     },
     {
       "kind": "shadow",
-      "text": ":::::::::"
+      "text": ":"
     },
     {
       "kind": "worm",
-      "text": "===\\"
+      "text": "|"
     }
   ],
   [
     {
       "kind": "worm",
-      "text": "                              /===="
+      "text": "                              | .-------------."
     },
     {
       "kind": "shadow",
-      "text": "::::::::::"
+      "text": "::"
     },
     {
       "kind": "worm",
-      "text": "====\\"
+      "text": "|"
     }
   ],
   [
     {
       "kind": "worm",
-      "text": "                             /====="
+      "text": "                              |(_______________)"
     },
     {
       "kind": "shadow",
-      "text": ":::::::::::"
+      "text": ":"
     },
     {
       "kind": "worm",
-      "text": "=====\\"
-    }
-  ],
-  [
-    {
-      "kind": "dune",
-      "text": "          __..--..__        "
-    },
-    {
-      "kind": "worm",
-      "text": "/======"
-    },
-    {
-      "kind": "shadow",
-      "text": "::::::::::::"
-    },
-    {
-      "kind": "worm",
-      "text": "======\\"
+      "text": "|"
     }
   ],
   [
     {
       "kind": "dune",
-      "text": "      _.-'         '-._    "
+      "text": "          __..--..__           "
     },
     {
       "kind": "worm",
-      "text": "/======="
+      "text": "\\ .-------------."
     },
     {
       "kind": "shadow",
-      "text": ":::::::::::::"
+      "text": "::"
     },
     {
       "kind": "worm",
-      "text": "=======\\"
+      "text": "\\"
+    }
+  ],
+  [
+    {
+      "kind": "dune",
+      "text": "      _.-'         '-._         "
+    },
+    {
+      "kind": "worm",
+      "text": "\\(______________)"
+    },
+    {
+      "kind": "shadow",
+      "text": "::"
+    },
+    {
+      "kind": "worm",
+      "text": "\\"
     }
   ],
   [
@@ -316,23 +316,23 @@
     },
     {
       "kind": "dune",
-      "text": "      '-."
+      "text": "      '-._      "
     },
     {
       "kind": "worm",
-      "text": "/========"
+      "text": "\\ .------------."
     },
     {
       "kind": "shadow",
-      "text": "::::::::::::::"
+      "text": "::"
     },
     {
       "kind": "worm",
-      "text": "========\\"
+      "text": "\\         "
     },
     {
       "kind": "dune",
-      "text": "       __.._"
+      "text": "__.._"
     }
   ],
   [
@@ -346,19 +346,19 @@
     },
     {
       "kind": "dune",
-      "text": "        '-._"
+      "text": "        '-._    "
     },
     {
       "kind": "worm",
-      "text": "====="
+      "text": "\\(_____________)"
     },
     {
       "kind": "shadow",
-      "text": ":::::::::::::::"
+      "text": "::"
     },
     {
       "kind": "worm",
-      "text": "====="
+      "text": "\\"
     },
     {
       "kind": "dune",
@@ -380,7 +380,7 @@
     },
     {
       "kind": "worm",
-      "text": ":::::::::::"
+      "text": "'-----------'"
     },
     {
       "kind": "dune",

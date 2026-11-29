@@ -1,5 +1,6 @@
 <script lang="ts">
   let { enabled }: { enabled: boolean } = $props();
+  const ringedPlanet = "                    .-\"\"\"\"\"\"-.\n                 .-'          '-.\n               .'                '.\n              /                    \\\n        _____/______________________\\_____\n   _.-''    /                        \\    ''-._\n .'        |                          |        '.\n '-._       \\                        /       _.-'\n     ''------\\----------------------/------''\n              \\                    /\n               '.                .'\n                 '-.__________.-'";
   let field = $state<SVGSVGElement>();
 
   $effect(() => {
@@ -34,6 +35,8 @@
   const gearTeeth = Array.from({ length: 20 }, (_, index) => index * 18);
   const astrolabeMarks = Array.from({ length: 48 }, (_, index) => index * 7.5);
 </script>
+
+<div class="planet-background" aria-hidden="true"><pre>{ringedPlanet}</pre></div>
 
 <div class="study-field" aria-hidden="true">
   <svg bind:this={field} viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" role="presentation">
@@ -111,6 +114,27 @@
 </div>
 
 <style>
+  .planet-background {
+    position: fixed;
+    inset: 22vh 2vw auto auto;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+    color: #b39a70;
+    opacity: .15;
+  }
+  .planet-background pre {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(5px, 1.3vw, 18px);
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: pre;
+  }
+  @media (max-width: 42.5rem) {
+    .planet-background { inset-block-start: 34vh; opacity: .1; }
+  }
+
   .study-field {
     position: fixed;
     z-index: -1;
